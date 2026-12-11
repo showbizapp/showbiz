@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Brand ShowBiz: Amber/Gold accent for cultural vibrance, Deep Indigo primary */
+    --primary: 222 47% 15%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222 47% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 38 92% 50%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222 47% 15%;
+
+    --radius: 0.625rem;
+
+    /* macOS Tahoe 26 Tokens */
+    --tahoe-glass-bg: rgba(255, 255, 255, 0.72);
+    --tahoe-glass-border: rgba(0, 0, 0, 0.08);
+    --tahoe-glass-blur: 24px;
+    --tahoe-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+    --tahoe-shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+    --tahoe-shadow-lg: 0 12px 28px -4px rgba(0, 0, 0, 0.12), 0 4px 8px -2px rgba(0, 0, 0, 0.04);
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222 47% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 38 92% 50%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+
+    /* macOS Tahoe 26 Dark Tokens */
+    --tahoe-glass-bg: rgba(22, 27, 34, 0.72);
+    --tahoe-glass-border: rgba(255, 255, 255, 0.1);
+    --tahoe-glass-blur: 24px;
+    --tahoe-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+    --tahoe-shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.5);
+    --tahoe-shadow-lg: 0 12px 28px -4px rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* macOS Tahoe 26 Reusable Classes (DEC-006) */
+.tahoe-glass {
+  background-color: var(--tahoe-glass-bg);
+  backdrop-filter: blur(var(--tahoe-glass-blur));
+  -webkit-backdrop-filter: blur(var(--tahoe-glass-blur));
+  border: 1px solid var(--tahoe-glass-border);
+}
+
+/* Opaque fallback for devices that disable/reduce motion or blur */
+@media (prefers-reduced-motion: reduce), (prefers-contrast: more) {
+  .tahoe-glass {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: hsl(var(--card));
+  }
+}
+
+.tahoe-surface {
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  box-shadow: var(--tahoe-shadow-sm);
+  border-radius: var(--radius);
+}
+
+.tahoe-card-interactive {
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tahoe-card-interactive:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--tahoe-shadow-md);
+  border-color: hsl(var(--border) / 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tahoe-card-interactive:hover {
+    transform: none;
+  }
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
