@@ -92,6 +92,7 @@ npm run dev
 - `/` → Página inicial (landing page)
 - `/login` → Formulário de login
 - `/registo` → Formulário de registo
+- `/onboarding` → Wizard Artist DNA (10 etapas)
 - `/dashboard` → Protegido (requer autenticação)
 
 ## Stack
