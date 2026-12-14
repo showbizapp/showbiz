@@ -1,128 +1,912 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
+@config "../../tailwind.config.ts";
 
 @layer base {
   :root {
-    --background: 210 20% 98%;
+    /* Light fallback (kept clean/professional) */
+    --background: 216 33% 97%;
     --foreground: 222 47% 11%;
-
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
-
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
-
-    /* Brand ShowBiz: Amber/Gold accent for cultural vibrance, Deep Indigo primary */
-    --primary: 222 47% 15%;
+    --primary: 222 52% 14%;
     --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222 47% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 38 92% 50%;
+    --secondary: 214 32% 93%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 214 28% 93%;
+    --muted-foreground: 217 16% 42%;
+    --accent: 42 88% 52%;
     --accent-foreground: 222 47% 11%;
-
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 210 40% 98%;
+    --border: 214 24% 86%;
+    --input: 214 24% 86%;
+    --ring: 42 88% 52%;
+    --radius: 0.875rem;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222 47% 15%;
+    /* ShowBiz Hybrid Premium Glass */
+    --sb-gold: 42 88% 55%;
+    --sb-gold-soft: 42 90% 68%;
+    --sb-blue: 212 92% 62%;
+    --sb-info: 212 92% 62%;
+    --sb-success: 152 62% 45%;
+    --sb-warning: 38 92% 55%;
+    --sb-danger: 0 72% 56%;
 
-    --radius: 0.625rem;
+    --glass-bg: rgba(255, 255, 255, 0.62);
+    --glass-bg-strong: rgba(255, 255, 255, 0.82);
+    --glass-border: rgba(15, 23, 42, 0.10);
+    --glass-border-strong: rgba(197, 154, 63, 0.28);
+    --glass-highlight: rgba(255, 255, 255, 0.75);
+    --glass-blur: 18px;
+    --glass-shadow: 0 8px 30px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15,23,42,0.04);
+    --glass-shadow-hover: 0 16px 40px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15,23,42,0.06);
 
-    /* macOS Tahoe 26 Tokens */
-    --tahoe-glass-bg: rgba(255, 255, 255, 0.72);
-    --tahoe-glass-border: rgba(0, 0, 0, 0.08);
-    --tahoe-glass-blur: 24px;
-    --tahoe-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
-    --tahoe-shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
-    --tahoe-shadow-lg: 0 12px 28px -4px rgba(0, 0, 0, 0.12), 0 4px 8px -2px rgba(0, 0, 0, 0.04);
+    --bg-gradient-a: rgba(62, 108, 214, 0.10);
+    --bg-gradient-b: rgba(214, 170, 84, 0.10);
   }
 
   .dark {
-    --background: 222 47% 6%;
-    --foreground: 210 40% 98%;
-
-    --card: 222 47% 8%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222 47% 8%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222 47% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 38 92% 50%;
+    /* Hybrid Premium Glass - dark (default brand direction) */
+    --background: 224 36% 7%;
+    --foreground: 210 40% 96%;
+    --card: 222 30% 11%;
+    --card-foreground: 210 40% 96%;
+    --popover: 222 30% 10%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 42 83% 56%;
+    --primary-foreground: 224 36% 10%;
+    --secondary: 220 24% 16%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 220 22% 16%;
+    --muted-foreground: 215 18% 70%;
+    --accent: 213 70% 55%;
     --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 0 68% 56%;
     --destructive-foreground: 210 40% 98%;
+    --border: 218 20% 22%;
+    --input: 218 20% 20%;
+    --ring: 42 83% 56%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+    --sb-gold: 42 83% 56%;
+    --sb-gold-soft: 43 90% 70%;
+    --sb-blue: 212 92% 64%;
+    --sb-info: 212 92% 64%;
+    --sb-success: 152 60% 48%;
+    --sb-warning: 38 92% 58%;
+    --sb-danger: 0 72% 60%;
 
-    /* macOS Tahoe 26 Dark Tokens */
-    --tahoe-glass-bg: rgba(22, 27, 34, 0.72);
-    --tahoe-glass-border: rgba(255, 255, 255, 0.1);
-    --tahoe-glass-blur: 24px;
-    --tahoe-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
-    --tahoe-shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.5);
-    --tahoe-shadow-lg: 0 12px 28px -4px rgba(0, 0, 0, 0.6);
+    --glass-bg: rgba(16, 22, 38, 0.58);
+    --glass-bg-strong: rgba(18, 26, 44, 0.78);
+    --glass-border: rgba(255, 255, 255, 0.10);
+    --glass-border-strong: rgba(227, 181, 92, 0.30);
+    --glass-highlight: rgba(255, 255, 255, 0.10);
+    --glass-blur: 20px;
+    --glass-shadow: 0 10px 36px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255,255,255,0.06);
+    --glass-shadow-hover: 0 18px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255,255,255,0.10);
+
+    --bg-gradient-a: rgba(59, 110, 214, 0.18);
+    --bg-gradient-b: rgba(214, 170, 84, 0.14);
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-feature-settings: "rlig" 1, "calt" 1;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(1200px 600px at 10% -10%, var(--bg-gradient-a), transparent 55%),
+      radial-gradient(900px 500px at 100% 0%, var(--bg-gradient-b), transparent 50%),
+      radial-gradient(1000px 520px at 85% -5%, rgba(59, 110, 214, 0.14), transparent 55%),
+      linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--background)) 100%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: hsl(var(--sb-gold) / 0.25);
+    color: hsl(var(--foreground));
   }
 }
 
-/* macOS Tahoe 26 Reusable Classes (DEC-006) */
-.tahoe-glass {
-  background-color: var(--tahoe-glass-bg);
-  backdrop-filter: blur(var(--tahoe-glass-blur));
-  -webkit-backdrop-filter: blur(var(--tahoe-glass-blur));
-  border: 1px solid var(--tahoe-glass-border);
+/* Hybrid Premium Glass utilities */
+.sb-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
-/* Opaque fallback for devices that disable/reduce motion or blur */
+.sb-glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(125%);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(125%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.sb-glass-hover {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+.sb-glass-hover:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--glass-shadow-hover);
+  border-color: var(--glass-border-strong);
+}
+
+.sb-surface {
+  background: linear-gradient(180deg, hsl(var(--card) / 0.96), hsl(var(--card) / 0.88));
+  border: 1px solid hsl(var(--border) / 0.9);
+  box-shadow: var(--glass-shadow);
+}
+
+.sb-gold-text {
+  background: linear-gradient(135deg, hsl(var(--sb-gold-soft)), hsl(var(--sb-gold)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sb-page {
+  position: relative;
+}
+
 @media (prefers-reduced-motion: reduce), (prefers-contrast: more) {
-  .tahoe-glass {
+  .sb-glass, .sb-glass-strong {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background-color: hsl(var(--card));
+    background: hsl(var(--card));
   }
+  .sb-glass-hover:hover { transform: none; }
 }
 
+/* Legacy aliases (kept for compatibility during migration) */
+.tahoe-glass {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+}
 .tahoe-surface {
-  background-color: hsl(var(--card));
-  border: 1px solid hsl(var(--border));
-  box-shadow: var(--tahoe-shadow-sm);
+  background: linear-gradient(180deg, hsl(var(--card) / 0.96), hsl(var(--card) / 0.88));
+  border: 1px solid hsl(var(--border) / 0.9);
+  box-shadow: var(--glass-shadow);
   border-radius: var(--radius);
 }
+.tahoe-card-interactive { transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1); }
+.tahoe-card-interactive:hover { transform: translateY(-1px); box-shadow: var(--glass-shadow-hover); }
 
-.tahoe-card-interactive {
-  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+
+/* Native select styling for Hybrid Premium Glass (use alongside className="sb-select") */
+.sb-select {
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255,255,255,0.12);
+  background-color: rgba(255,255,255,0.035);
+  color: hsl(var(--foreground));
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+.sb-select:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px hsl(var(--ring) / 0.35);
+  border-color: hsl(var(--ring) / 0.50);
+}
+.sb-select option { background: #121828; color: #f3f5f8; }
+
+/* ============================================================
+   F6.1b - Global Liquid Glass foundation (tokens + surfaces)
+   - Defines invariants, module chromatic tokens (data-module),
+     semantic tones (data-tone) and 4 surface levels.
+   - Preserves .sb-dash-* as compatibility aliases (Dashboard must
+     remain visually identical to F5.1-E).
+   - This phase does NOT migrate pages/components; it only prepares
+     the foundation. /visual-lab remains untouched.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Layer 0 - Liquid Glass invariants (shared by every module)
+   ------------------------------------------------------------ */
+:root {
+  /* blur / material */
+  --sb-glass-blur-primary: 26px;
+  --sb-glass-blur-secondary: 18px;
+  --sb-glass-blur-floating: 26px;
+  --sb-glass-saturate: 145%;
+  --sb-glass-saturate-secondary: 130%;
+
+  /* geometry */
+  --sb-radius-surface: 20px;
+  --sb-radius-panel: 18px;
+  --sb-radius-inner: 12px;
+  --sb-radius-control: 12px;
+
+  /* highlights / borders (structural) */
+  --sb-glass-highlight: rgba(255, 255, 255, 0.16);
+  --sb-glass-highlight-soft: rgba(255, 255, 255, 0.10);
+  --sb-glass-edge: rgba(255, 255, 255, 0.08);
+  --sb-glass-inner-border: rgba(255, 255, 255, 0.07);
+  --sb-glass-inner-bg: rgba(255, 255, 255, 0.035);
+  --sb-glass-inner-bg-hover: rgba(255, 255, 255, 0.06);
+
+  /* depth */
+  --sb-shadow-surface:
+    0 22px 55px rgba(0, 8, 12, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+  --sb-shadow-surface-hover:
+    0 26px 60px rgba(0, 8, 12, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  --sb-shadow-panel:
+    0 16px 40px rgba(0, 8, 12, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --sb-shadow-floating:
+    0 18px 48px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+
+  /* motion */
+  --sb-ease-glass: cubic-bezier(0.16, 1, 0.3, 1);
+  --sb-dur-hover: 220ms;
+  --sb-dur-fast: 180ms;
+
+  /* safe defaults (overridden per data-module) */
+  --sb-accent: 42 83% 56%;
+  --sb-accent-soft: 43 90% 70%;
+  --sb-accent-rgb: 227 181 92;
+  --sb-surface-border: rgba(255, 255, 255, 0.10);
+  --sb-surface-tint-1: rgba(16, 22, 38, 0.58);
+  --sb-surface-tint-2: rgba(10, 14, 24, 0.44);
+  --sb-panel-border: rgba(255, 255, 255, 0.08);
+  --sb-panel-tint-1: rgba(16, 22, 38, 0.34);
+  --sb-panel-tint-2: rgba(10, 14, 24, 0.26);
+  --sb-surface-shadow-color: 0, 8, 12;
+  --sb-ambient-base: #0b0f18;
+
+  /* F6.2 shell/nav chrome defaults (non-dashboard / fallback) */
+  --sb-chrome-border: rgba(255, 255, 255, 0.10);
+  --sb-chrome-bg: rgba(10, 14, 24, 0.70);
+  --sb-chrome-bg-header: rgba(10, 14, 24, 0.62);
+  --sb-chrome-bg-mobile: rgba(10, 14, 24, 0.62);
+  --sb-chrome-bg-drawer: rgba(10, 14, 24, 0.94);
+  --sb-nav-hover: rgba(255, 255, 255, 0.05);
+  --sb-nav-active-bg: rgba(227, 181, 92, 0.08);
+  --sb-nav-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --sb-nav-icon-active-border: rgba(227, 181, 92, 0.26);
+  --sb-nav-icon-active-bg: rgba(227, 181, 92, 0.12);
+  --sb-nav-icon-active-fg: hsl(var(--sb-gold));
+  --sb-nav-indicator: hsl(var(--sb-gold));
+  --sb-nav-indicator-shadow: 0 0 0 4px rgba(227, 181, 92, 0.10);
+  --sb-user-card-border: rgba(255, 255, 255, 0.10);
+  --sb-user-card-bg: rgba(255, 255, 255, 0.03);
 }
 
-.tahoe-card-interactive:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--tahoe-shadow-md);
-  border-color: hsl(var(--border) / 0.8);
+/* ------------------------------------------------------------
+   Layer 1 - Module chromatic tokens (data-module)
+   Declares accent, ambient light, surface tints and reading
+   tokens. Structure/blur/radius remain global (Layer 0).
+   ------------------------------------------------------------ */
+
+/* Dashboard — esmeralda (reference, matches F5.1-E) */
+.sb-dash-shell,
+[data-module="dashboard"] {
+  --sb-accent: 158 64% 52%;
+  --sb-accent-soft: 167 85% 89%;
+  --sb-accent-rgb: 52 211 153;
+
+  --sb-ambient-a: rgba(16, 185, 129, 0.18);
+  --sb-ambient-b: rgba(34, 211, 238, 0.10);
+  --sb-ambient-c: rgba(16, 185, 129, 0.12);
+  --sb-ambient-d: rgba(227, 181, 92, 0.05);
+  --sb-ambient-base: #04120d;
+
+  --sb-surface-border: rgba(167, 243, 208, 0.12);
+  --sb-surface-tint-1: rgba(10, 43, 31, 0.55);
+  --sb-surface-tint-2: rgba(4, 20, 15, 0.42);
+  --sb-panel-border: rgba(255, 255, 255, 0.08);
+  --sb-panel-tint-1: rgba(10, 36, 26, 0.34);
+  --sb-panel-tint-2: rgba(4, 18, 13, 0.26);
+  --sb-surface-shadow-color: 0, 10, 6;
+
+  /* reading tokens over emerald ambient (local re-tune) */
+  --foreground: 150 30% 96%;
+  --muted-foreground: 152 12% 68%;
+  --border: 158 18% 20%;
+  --ring: 158 64% 52%;
+
+  /* F6.2 shell/nav chrome (dashboard-exact) */
+  --sb-chrome-border: rgba(110, 231, 183, 0.10);
+  --sb-chrome-bg: rgba(4, 22, 16, 0.55);
+  --sb-chrome-bg-header: rgba(4, 20, 15, 0.55);
+  --sb-chrome-bg-mobile: rgba(4, 20, 15, 0.60);
+  --sb-chrome-bg-drawer: rgba(4, 20, 15, 0.94);
+  --sb-nav-hover: rgba(52, 211, 153, 0.06);
+  --sb-nav-active-bg: rgba(16, 185, 129, 0.10);
+  --sb-nav-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 20px rgba(0, 0, 0, 0.18);
+  --sb-nav-icon-active-border: rgba(110, 231, 183, 0.28);
+  --sb-nav-icon-active-bg: rgba(16, 185, 129, 0.16);
+  --sb-nav-icon-active-fg: #a7f3d0;
+  --sb-nav-indicator: hsl(158 64% 52%);
+  --sb-nav-indicator-shadow: 0 0 0 4px rgba(52, 211, 153, 0.10);
+  --sb-user-card-border: rgba(110, 231, 183, 0.10);
+  --sb-user-card-bg: rgba(52, 211, 153, 0.04);
+}
+
+/* Artist DNA — dourado + azul */
+[data-module="artist-dna"] {
+
+  /* F6.2 shell/nav chrome */
+  --sb-chrome-border: rgba(227, 181, 92, 0.12);
+  --sb-chrome-bg: rgba(14, 18, 28, 0.68);
+  --sb-chrome-bg-header: rgba(14, 18, 28, 0.60);
+  --sb-chrome-bg-mobile: rgba(14, 18, 28, 0.60);
+  --sb-chrome-bg-drawer: rgba(14, 18, 28, 0.94);
+  --sb-nav-hover: rgba(227, 181, 92, 0.06);
+  --sb-nav-active-bg: rgba(227, 181, 92, 0.10);
+  --sb-nav-active-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 20px rgba(0,0,0,0.18);
+  --sb-nav-icon-active-border: rgba(227, 181, 92, 0.28);
+  --sb-nav-icon-active-bg: rgba(227, 181, 92, 0.14);
+  --sb-nav-icon-active-fg: #f3cf8a;
+  --sb-nav-indicator: hsl(42 83% 56%);
+  --sb-nav-indicator-shadow: 0 0 0 4px rgba(227, 181, 92, 0.10);
+  --sb-user-card-border: rgba(227, 181, 92, 0.10);
+  --sb-user-card-bg: rgba(227, 181, 92, 0.04);
+  --sb-accent: 42 83% 56%;
+  --sb-accent-soft: 43 90% 70%;
+  --sb-accent-rgb: 227 181 92;
+  --sb-ambient-a: rgba(214, 170, 84, 0.14);
+  --sb-ambient-b: rgba(59, 110, 214, 0.16);
+  --sb-ambient-c: rgba(214, 170, 84, 0.08);
+  --sb-ambient-d: rgba(59, 110, 214, 0.06);
+  --sb-ambient-base: #0a1018;
+  --sb-surface-border: rgba(227, 181, 92, 0.16);
+  --sb-surface-tint-1: rgba(26, 28, 32, 0.56);
+  --sb-surface-tint-2: rgba(12, 16, 24, 0.44);
+  --sb-panel-border: rgba(255, 255, 255, 0.08);
+  --sb-panel-tint-1: rgba(22, 26, 36, 0.36);
+  --sb-panel-tint-2: rgba(10, 14, 22, 0.28);
+  --sb-surface-shadow-color: 8, 10, 18;
+  --foreground: 40 20% 96%;
+  --muted-foreground: 38 10% 70%;
+  --border: 40 14% 22%;
+  --ring: 42 83% 56%;
+}
+
+/* Conteúdos — violeta + azul */
+[data-module="content"] {
+
+  /* F6.2 shell/nav chrome */
+  --sb-chrome-border: rgba(167, 139, 250, 0.12);
+  --sb-chrome-bg: rgba(14, 14, 30, 0.68);
+  --sb-chrome-bg-header: rgba(14, 14, 30, 0.60);
+  --sb-chrome-bg-mobile: rgba(14, 14, 30, 0.60);
+  --sb-chrome-bg-drawer: rgba(14, 14, 30, 0.94);
+  --sb-nav-hover: rgba(167, 139, 250, 0.06);
+  --sb-nav-active-bg: rgba(167, 139, 250, 0.10);
+  --sb-nav-active-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 20px rgba(0,0,0,0.18);
+  --sb-nav-icon-active-border: rgba(167, 139, 250, 0.30);
+  --sb-nav-icon-active-bg: rgba(167, 139, 250, 0.16);
+  --sb-nav-icon-active-fg: #ddd6fe;
+  --sb-nav-indicator: hsl(262 83% 66%);
+  --sb-nav-indicator-shadow: 0 0 0 4px rgba(167, 139, 250, 0.10);
+  --sb-user-card-border: rgba(167, 139, 250, 0.10);
+  --sb-user-card-bg: rgba(167, 139, 250, 0.04);
+  --sb-accent: 262 83% 66%;
+  --sb-accent-soft: 263 90% 82%;
+  --sb-accent-rgb: 167 139 250;
+  --sb-ambient-a: rgba(139, 92, 246, 0.16);
+  --sb-ambient-b: rgba(59, 110, 214, 0.12);
+  --sb-ambient-c: rgba(139, 92, 246, 0.10);
+  --sb-ambient-d: rgba(59, 110, 214, 0.06);
+  --sb-ambient-base: #0a0d18;
+  --sb-surface-border: rgba(167, 139, 250, 0.16);
+  --sb-surface-tint-1: rgba(24, 20, 42, 0.56);
+  --sb-surface-tint-2: rgba(10, 12, 28, 0.44);
+  --sb-panel-border: rgba(255, 255, 255, 0.08);
+  --sb-panel-tint-1: rgba(22, 20, 38, 0.36);
+  --sb-panel-tint-2: rgba(10, 10, 24, 0.28);
+  --sb-surface-shadow-color: 10, 8, 24;
+  --foreground: 250 25% 96%;
+  --muted-foreground: 255 12% 70%;
+  --border: 255 16% 22%;
+  --ring: 262 83% 66%;
+}
+
+/* Oportunidades / Leads — azul + ciano */
+[data-module="leads"] {
+
+  /* F6.2 shell/nav chrome */
+  --sb-chrome-border: rgba(125, 211, 252, 0.12);
+  --sb-chrome-bg: rgba(10, 18, 32, 0.68);
+  --sb-chrome-bg-header: rgba(10, 18, 32, 0.60);
+  --sb-chrome-bg-mobile: rgba(10, 18, 32, 0.60);
+  --sb-chrome-bg-drawer: rgba(10, 18, 32, 0.94);
+  --sb-nav-hover: rgba(56, 189, 248, 0.06);
+  --sb-nav-active-bg: rgba(56, 189, 248, 0.10);
+  --sb-nav-active-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 20px rgba(0,0,0,0.18);
+  --sb-nav-icon-active-border: rgba(125, 211, 252, 0.30);
+  --sb-nav-icon-active-bg: rgba(56, 189, 248, 0.16);
+  --sb-nav-icon-active-fg: #bae6fd;
+  --sb-nav-indicator: hsl(199 95% 74%);
+  --sb-nav-indicator-shadow: 0 0 0 4px rgba(56, 189, 248, 0.10);
+  --sb-user-card-border: rgba(125, 211, 252, 0.10);
+  --sb-user-card-bg: rgba(56, 189, 248, 0.04);
+  --sb-accent: 212 92% 62%;
+  --sb-accent-soft: 199 95% 74%;
+  --sb-accent-rgb: 56 189 248;
+  --sb-ambient-a: rgba(56, 130, 246, 0.18);
+  --sb-ambient-b: rgba(34, 211, 238, 0.10);
+  --sb-ambient-c: rgba(56, 130, 246, 0.10);
+  --sb-ambient-d: rgba(34, 211, 238, 0.05);
+  --sb-ambient-base: #08111d;
+  --sb-surface-border: rgba(125, 211, 252, 0.14);
+  --sb-surface-tint-1: rgba(12, 26, 46, 0.56);
+  --sb-surface-tint-2: rgba(6, 16, 30, 0.44);
+  --sb-panel-border: rgba(255, 255, 255, 0.08);
+  --sb-panel-tint-1: rgba(12, 24, 42, 0.36);
+  --sb-panel-tint-2: rgba(6, 14, 26, 0.28);
+  --sb-surface-shadow-color: 4, 10, 24;
+  --foreground: 210 30% 96%;
+  --muted-foreground: 210 14% 70%;
+  --border: 212 18% 22%;
+  --ring: 212 92% 62%;
+}
+
+/* Agenda / Bookings — âmbar + esmeralda */
+[data-module="bookings"] {
+
+  /* F6.2 shell/nav chrome */
+  --sb-chrome-border: rgba(253, 211, 77, 0.12);
+  --sb-chrome-bg: rgba(24, 20, 12, 0.68);
+  --sb-chrome-bg-header: rgba(24, 20, 12, 0.60);
+  --sb-chrome-bg-mobile: rgba(24, 20, 12, 0.60);
+  --sb-chrome-bg-drawer: rgba(24, 20, 12, 0.94);
+  --sb-nav-hover: rgba(251, 191, 36, 0.06);
+  --sb-nav-active-bg: rgba(251, 191, 36, 0.10);
+  --sb-nav-active-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 20px rgba(0,0,0,0.18);
+  --sb-nav-icon-active-border: rgba(253, 211, 77, 0.30);
+  --sb-nav-icon-active-bg: rgba(251, 191, 36, 0.16);
+  --sb-nav-icon-active-fg: #fde68a;
+  --sb-nav-indicator: hsl(38 92% 58%);
+  --sb-nav-indicator-shadow: 0 0 0 4px rgba(251, 191, 36, 0.10);
+  --sb-user-card-border: rgba(253, 211, 77, 0.10);
+  --sb-user-card-bg: rgba(251, 191, 36, 0.04);
+  --sb-accent: 38 92% 58%;
+  --sb-accent-soft: 43 96% 76%;
+  --sb-accent-rgb: 251 191 36;
+  --sb-ambient-a: rgba(245, 158, 11, 0.14);
+  --sb-ambient-b: rgba(16, 185, 129, 0.08);
+  --sb-ambient-c: rgba(245, 158, 11, 0.08);
+  --sb-ambient-d: rgba(16, 185, 129, 0.05);
+  --sb-ambient-base: #12100b;
+  --sb-surface-border: rgba(253, 211, 77, 0.14);
+  --sb-surface-tint-1: rgba(40, 30, 14, 0.56);
+  --sb-surface-tint-2: rgba(20, 16, 10, 0.44);
+  --sb-panel-border: rgba(255, 255, 255, 0.08);
+  --sb-panel-tint-1: rgba(34, 28, 14, 0.36);
+  --sb-panel-tint-2: rgba(18, 14, 8, 0.28);
+  --sb-surface-shadow-color: 18, 12, 4;
+  --foreground: 40 25% 96%;
+  --muted-foreground: 35 12% 70%;
+  --border: 35 16% 22%;
+  --ring: 38 92% 58%;
+}
+
+/* EPK Studio — dourado + grafite */
+[data-module="epk"] {
+
+  /* F6.2 shell/nav chrome */
+  --sb-chrome-border: rgba(227, 181, 92, 0.12);
+  --sb-chrome-bg: rgba(20, 20, 22, 0.70);
+  --sb-chrome-bg-header: rgba(20, 20, 22, 0.62);
+  --sb-chrome-bg-mobile: rgba(20, 20, 22, 0.62);
+  --sb-chrome-bg-drawer: rgba(20, 20, 22, 0.94);
+  --sb-nav-hover: rgba(227, 181, 92, 0.06);
+  --sb-nav-active-bg: rgba(227, 181, 92, 0.10);
+  --sb-nav-active-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 20px rgba(0,0,0,0.18);
+  --sb-nav-icon-active-border: rgba(227, 181, 92, 0.26);
+  --sb-nav-icon-active-bg: rgba(227, 181, 92, 0.14);
+  --sb-nav-icon-active-fg: #f3cf8a;
+  --sb-nav-indicator: hsl(42 83% 56%);
+  --sb-nav-indicator-shadow: 0 0 0 4px rgba(227, 181, 92, 0.10);
+  --sb-user-card-border: rgba(227, 181, 92, 0.10);
+  --sb-user-card-bg: rgba(227, 181, 92, 0.04);
+  --sb-accent: 42 83% 56%;
+  --sb-accent-soft: 43 90% 72%;
+  --sb-accent-rgb: 227 181 92;
+  --sb-ambient-a: rgba(214, 170, 84, 0.12);
+  --sb-ambient-b: rgba(148, 163, 184, 0.10);
+  --sb-ambient-c: rgba(214, 170, 84, 0.06);
+  --sb-ambient-d: rgba(148, 163, 184, 0.05);
+  --sb-ambient-base: #0f1115;
+  --sb-surface-border: rgba(227, 181, 92, 0.14);
+  --sb-surface-tint-1: rgba(30, 30, 32, 0.56);
+  --sb-surface-tint-2: rgba(14, 15, 18, 0.46);
+  --sb-panel-border: rgba(255, 255, 255, 0.08);
+  --sb-panel-tint-1: rgba(28, 28, 32, 0.36);
+  --sb-panel-tint-2: rgba(14, 14, 18, 0.28);
+  --sb-surface-shadow-color: 8, 8, 10;
+  --foreground: 40 10% 96%;
+  --muted-foreground: 220 8% 70%;
+  --border: 220 8% 24%;
+  --ring: 42 83% 56%;
+}
+
+/* Analytics — azul elétrico + violeta */
+[data-module="analytics"] {
+
+  /* F6.2 shell/nav chrome */
+  --sb-chrome-border: rgba(147, 197, 253, 0.12);
+  --sb-chrome-bg: rgba(10, 16, 34, 0.68);
+  --sb-chrome-bg-header: rgba(10, 16, 34, 0.60);
+  --sb-chrome-bg-mobile: rgba(10, 16, 34, 0.60);
+  --sb-chrome-bg-drawer: rgba(10, 16, 34, 0.94);
+  --sb-nav-hover: rgba(96, 165, 250, 0.06);
+  --sb-nav-active-bg: rgba(96, 165, 250, 0.10);
+  --sb-nav-active-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 20px rgba(0,0,0,0.18);
+  --sb-nav-icon-active-border: rgba(147, 197, 253, 0.30);
+  --sb-nav-icon-active-bg: rgba(96, 165, 250, 0.16);
+  --sb-nav-icon-active-fg: #bfdbfe;
+  --sb-nav-indicator: hsl(217 91% 60%);
+  --sb-nav-indicator-shadow: 0 0 0 4px rgba(96, 165, 250, 0.10);
+  --sb-user-card-border: rgba(147, 197, 253, 0.10);
+  --sb-user-card-bg: rgba(96, 165, 250, 0.04);
+  --sb-accent: 217 91% 60%;
+  --sb-accent-soft: 230 95% 78%;
+  --sb-accent-rgb: 96 165 250;
+  --sb-ambient-a: rgba(59, 130, 246, 0.18);
+  --sb-ambient-b: rgba(139, 92, 246, 0.12);
+  --sb-ambient-c: rgba(59, 130, 246, 0.10);
+  --sb-ambient-d: rgba(139, 92, 246, 0.06);
+  --sb-ambient-base: #080f1c;
+  --sb-surface-border: rgba(147, 197, 253, 0.14);
+  --sb-surface-tint-1: rgba(14, 22, 44, 0.56);
+  --sb-surface-tint-2: rgba(8, 12, 30, 0.44);
+  --sb-panel-border: rgba(255, 255, 255, 0.08);
+  --sb-panel-tint-1: rgba(14, 20, 40, 0.36);
+  --sb-panel-tint-2: rgba(8, 10, 26, 0.28);
+  --sb-surface-shadow-color: 6, 8, 24;
+  --foreground: 220 30% 96%;
+  --muted-foreground: 225 14% 70%;
+  --border: 225 18% 22%;
+  --ring: 217 91% 60%;
+}
+
+/* Configurações — grafite + azul */
+[data-module="settings"] {
+
+  /* F6.2 shell/nav chrome */
+  --sb-chrome-border: rgba(148, 163, 184, 0.14);
+  --sb-chrome-bg: rgba(16, 18, 24, 0.72);
+  --sb-chrome-bg-header: rgba(16, 18, 24, 0.64);
+  --sb-chrome-bg-mobile: rgba(16, 18, 24, 0.64);
+  --sb-chrome-bg-drawer: rgba(16, 18, 24, 0.94);
+  --sb-nav-hover: rgba(148, 163, 184, 0.06);
+  --sb-nav-active-bg: rgba(148, 163, 184, 0.10);
+  --sb-nav-active-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 20px rgba(0,0,0,0.18);
+  --sb-nav-icon-active-border: rgba(148, 163, 184, 0.28);
+  --sb-nav-icon-active-bg: rgba(148, 163, 184, 0.14);
+  --sb-nav-icon-active-fg: #e2e8f0;
+  --sb-nav-indicator: hsl(212 92% 62%);
+  --sb-nav-indicator-shadow: 0 0 0 4px rgba(96, 165, 250, 0.10);
+  --sb-user-card-border: rgba(148, 163, 184, 0.12);
+  --sb-user-card-bg: rgba(148, 163, 184, 0.04);
+  --sb-accent: 215 16% 62%;
+  --sb-accent-soft: 212 20% 78%;
+  --sb-accent-rgb: 148 163 184;
+  --sb-ambient-a: rgba(148, 163, 184, 0.10);
+  --sb-ambient-b: rgba(59, 110, 214, 0.08);
+  --sb-ambient-c: rgba(148, 163, 184, 0.06);
+  --sb-ambient-d: rgba(59, 110, 214, 0.04);
+  --sb-ambient-base: #0d1015;
+  --sb-surface-border: rgba(148, 163, 184, 0.14);
+  --sb-surface-tint-1: rgba(24, 28, 36, 0.56);
+  --sb-surface-tint-2: rgba(12, 14, 20, 0.46);
+  --sb-panel-border: rgba(255, 255, 255, 0.08);
+  --sb-panel-tint-1: rgba(22, 26, 34, 0.36);
+  --sb-panel-tint-2: rgba(12, 14, 20, 0.28);
+  --sb-surface-shadow-color: 8, 10, 14;
+  --foreground: 215 15% 96%;
+  --muted-foreground: 215 10% 70%;
+  --border: 215 10% 24%;
+  --ring: 212 92% 62%;
+}
+
+/* Auth — marca (dourado + azul), fora do sistema de módulos */
+[data-module="auth"] {
+  --sb-accent: 42 83% 56%;
+  --sb-accent-soft: 43 90% 70%;
+  --sb-accent-rgb: 227 181 92;
+  --sb-ambient-a: rgba(59, 110, 214, 0.18);
+  --sb-ambient-b: rgba(214, 170, 84, 0.14);
+  --sb-ambient-c: rgba(59, 110, 214, 0.08);
+  --sb-ambient-d: rgba(214, 170, 84, 0.05);
+  --sb-ambient-base: #0b0f18;
+  --sb-surface-border: rgba(227, 181, 92, 0.16);
+  --sb-surface-tint-1: rgba(18, 24, 40, 0.58);
+  --sb-surface-tint-2: rgba(10, 14, 24, 0.44);
+  --sb-panel-border: rgba(255, 255, 255, 0.08);
+  --sb-panel-tint-1: rgba(18, 24, 40, 0.36);
+  --sb-panel-tint-2: rgba(10, 14, 24, 0.28);
+  --sb-surface-shadow-color: 8, 10, 18;
+  --ring: 42 83% 56%;
+}
+
+/* ------------------------------------------------------------
+   Layer 2 - Surface recipes (4 levels)
+   Used by future .sb-surface--* classes and by .sb-dash-* aliases.
+   Values resolve through module tokens with dashboard-safe fallbacks.
+   ------------------------------------------------------------ */
+
+.sb-surface { position: relative; }
+
+/* Level 1 - Primary glass (KPIs, main panels, content cards) */
+.sb-surface--primary,
+.sb-dash-card {
+  position: relative;
+  border-radius: var(--sb-radius-surface, 20px);
+  border: 1px solid var(--sb-surface-border, rgba(167, 243, 208, 0.12));
+  background:
+    var(--sb-tone-glow, var(--dash-glow, linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)))),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.02) 46%, rgba(255, 255, 255, 0.006)),
+    linear-gradient(180deg, var(--sb-surface-tint-1, rgba(10, 43, 31, 0.55)), var(--sb-surface-tint-2, rgba(4, 20, 15, 0.42)));
+  box-shadow:
+    0 22px 55px rgba(var(--sb-surface-shadow-color, 0, 10, 6), 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(var(--sb-glass-blur-primary, 26px)) saturate(var(--sb-glass-saturate, 145%));
+  -webkit-backdrop-filter: blur(var(--sb-glass-blur-primary, 26px)) saturate(var(--sb-glass-saturate, 145%));
+}
+
+/* Top reflection hairline (primary only) */
+.sb-surface--primary::before,
+.sb-dash-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+}
+
+/* Level 2 - Secondary glass (internal panels, lists, activity) */
+.sb-surface--secondary,
+.sb-dash-panel {
+  position: relative;
+  border-radius: var(--sb-radius-panel, 18px);
+  border: 1px solid var(--sb-panel-border, rgba(255, 255, 255, 0.08));
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012)),
+    linear-gradient(180deg, var(--sb-panel-tint-1, rgba(10, 36, 26, 0.34)), var(--sb-panel-tint-2, rgba(4, 18, 13, 0.26)));
+  box-shadow:
+    0 16px 40px rgba(var(--sb-surface-shadow-color, 0, 10, 6), 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(var(--sb-glass-blur-secondary, 18px)) saturate(var(--sb-glass-saturate-secondary, 130%));
+  -webkit-backdrop-filter: blur(var(--sb-glass-blur-secondary, 18px)) saturate(var(--sb-glass-saturate-secondary, 130%));
+}
+
+/* Level 3 - Floating glass (sidebar, header, dialog, sheet, dropdown) */
+.sb-surface--floating {
+  position: relative;
+  border-radius: var(--sb-radius-panel, 18px);
+  border: 1px solid var(--sb-surface-border, rgba(255, 255, 255, 0.10));
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015)),
+    linear-gradient(180deg, var(--sb-surface-tint-1, rgba(16, 22, 38, 0.58)), var(--sb-surface-tint-2, rgba(10, 14, 24, 0.44)));
+  box-shadow: var(--sb-shadow-floating);
+  backdrop-filter: blur(var(--sb-glass-blur-floating, 26px)) saturate(var(--sb-glass-saturate, 145%));
+  -webkit-backdrop-filter: blur(var(--sb-glass-blur-floating, 26px)) saturate(var(--sb-glass-saturate, 145%));
+}
+
+/* Level 4 - Inner (rows, chips, tiles, fields) — no blur */
+.sb-surface--inner,
+.sb-dash-inner {
+  border-radius: var(--sb-radius-inner, 12px);
+  border: 1px solid var(--sb-glass-inner-border, rgba(255, 255, 255, 0.07));
+  background: var(--sb-glass-inner-bg, rgba(255, 255, 255, 0.035));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition:
+    background-color var(--sb-dur-fast, 180ms) ease,
+    border-color var(--sb-dur-fast, 180ms) ease;
+}
+
+.sb-surface--inner:hover {
+  background: var(--sb-glass-inner-bg-hover, rgba(255, 255, 255, 0.06));
+  border-color: color-mix(in srgb, rgb(var(--sb-accent-rgb, 52, 211, 153)) 26%, transparent);
+}
+
+/* dashboard alias keeps exact F5.1-E hover */
+.sb-dash-inner:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(110, 231, 183, 0.16);
+}
+
+/* ------------------------------------------------------------
+   Layer 3 - Semantic tones (data-tone)
+   Identity accents and functional tones. Never confuse with status.
+   ------------------------------------------------------------ */
+
+/* identity tones */
+[data-tone="emerald"] { --sb-tone: 52 211 153; --sb-tone-soft: 167 243 208; --sb-tone-rgb: 52 211 153; --sb-tone-soft-rgb: 167 243 208; }
+[data-tone="mint"]    { --sb-tone: 167 243 208; --sb-tone-soft: 209 250 229; --sb-tone-rgb: 167 243 208; --sb-tone-soft-rgb: 209 250 229; }
+[data-tone="cyan"]    { --sb-tone: 34 211 238;  --sb-tone-soft: 165 243 252; --sb-tone-rgb: 34 211 238;  --sb-tone-soft-rgb: 165 243 252; }
+[data-tone="gold"]    { --sb-tone: 240 200 120; --sb-tone-soft: 243 207 138; --sb-tone-rgb: 240 200 120; --sb-tone-soft-rgb: 243 207 138; }
+[data-tone="violet"]  { --sb-tone: 167 139 250; --sb-tone-soft: 221 214 254; --sb-tone-rgb: 167 139 250; --sb-tone-soft-rgb: 221 214 254; }
+[data-tone="amber"]   { --sb-tone: 251 191 36;  --sb-tone-soft: 253 230 138; --sb-tone-rgb: 251 191 36;  --sb-tone-soft-rgb: 253 230 138; }
+[data-tone="blue"]    { --sb-tone: 96 165 250;  --sb-tone-soft: 191 219 254; --sb-tone-rgb: 96 165 250;  --sb-tone-soft-rgb: 191 219 254; }
+[data-tone="graphite"]{ --sb-tone: 148 163 184; --sb-tone-soft: 203 213 225; --sb-tone-rgb: 148 163 184; --sb-tone-soft-rgb: 203 213 225; }
+
+/* functional tones (semantic state, not module identity) */
+[data-tone="success"] { --sb-tone: 52 211 153; --sb-tone-soft: 167 243 208; --sb-tone-rgb: 52 211 153; --sb-tone-soft-rgb: 167 243 208; }
+[data-tone="warning"] { --sb-tone: 251 191 36;  --sb-tone-soft: 253 230 138; --sb-tone-rgb: 251 191 36;  --sb-tone-soft-rgb: 253 230 138; }
+[data-tone="info"]    { --sb-tone: 96 165 250;  --sb-tone-soft: 191 219 254; --sb-tone-rgb: 96 165 250;  --sb-tone-soft-rgb: 191 219 254; }
+[data-tone="danger"]  { --sb-tone: 248 113 113; --sb-tone-soft: 254 202 202; --sb-tone-rgb: 248 113 113; --sb-tone-soft-rgb: 254 202 202; }
+[data-tone="neutral"] { --sb-tone: 203 213 225; --sb-tone-soft: 226 232 240; --sb-tone-rgb: 203 213 225; --sb-tone-soft-rgb: 226 232 240; }
+
+/* localised glow for primary surfaces (opt-in via data-tone) */
+.sb-surface--primary[data-tone],
+.sb-dash-card[data-tone] {
+  --sb-tone-glow: radial-gradient(90% 110% at 88% -12%, rgb(var(--sb-tone-rgb) / 0.15), transparent 62%);
+}
+
+/* accent tile (icon/indicator container) */
+.sb-tone-tile,
+.sb-dash-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--sb-radius-inner, 12px);
+  border: 1px solid transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+.sb-tone-tile[data-tone] {
+  background: linear-gradient(135deg, rgb(var(--sb-tone-rgb, 52, 211, 153) / 0.26), rgb(var(--sb-tone-rgb, 52, 211, 153) / 0.10));
+  border-color: rgb(var(--sb-tone-rgb, 52, 211, 153) / 0.30);
+  color: rgb(var(--sb-tone-soft-rgb, 167, 243, 208));
+}
+
+/* ------------------------------------------------------------
+   Compatibility aliases - Dashboard (F5.1-D / F5.1-E)
+   Keep existing class names working with identical visuals.
+   ------------------------------------------------------------ */
+
+.sb-dash-shell {
+  background-color: var(--sb-ambient-base, #04120d);
+  background-image:
+    radial-gradient(1100px 620px at 16% -14%, var(--sb-ambient-a, rgba(16, 185, 129, 0.18)), transparent 60%),
+    radial-gradient(920px 540px at 92% -8%, var(--sb-ambient-b, rgba(34, 211, 238, 0.10)), transparent 58%),
+    radial-gradient(860px 640px at 52% 112%, var(--sb-ambient-c, rgba(16, 185, 129, 0.12)), transparent 62%),
+    radial-gradient(560px 420px at 88% 86%, var(--sb-ambient-d, rgba(227, 181, 92, 0.05)), transparent 62%),
+    linear-gradient(180deg, #071d15 0%, #051710 42%, #04120d 72%, #030f0b 100%);
+  background-attachment: fixed;
+}
+
+/* glow aliases (set the same variable consumed by primary surface) */
+.sb-dash-glow-emerald { --dash-glow: radial-gradient(90% 110% at 88% -12%, rgba(52, 211, 153, 0.16), transparent 62%); }
+.sb-dash-glow-mint    { --dash-glow: radial-gradient(90% 110% at 88% -12%, rgba(167, 243, 208, 0.13), transparent 62%); }
+.sb-dash-glow-cyan    { --dash-glow: radial-gradient(90% 110% at 88% -12%, rgba(34, 211, 238, 0.14), transparent 62%); }
+.sb-dash-glow-gold    { --dash-glow: radial-gradient(90% 110% at 88% -12%, rgba(227, 181, 92, 0.13), transparent 62%); }
+
+/* tile aliases (preserve exact F5.1-E appearance) */
+.sb-dash-tile-emerald {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.26), rgba(5, 150, 105, 0.10));
+  border-color: rgba(110, 231, 183, 0.30);
+  color: #a7f3d0;
+}
+.sb-dash-tile-mint {
+  background: linear-gradient(135deg, rgba(167, 243, 208, 0.22), rgba(16, 185, 129, 0.10));
+  border-color: rgba(167, 243, 208, 0.30);
+  color: #d1fae5;
+}
+.sb-dash-tile-cyan {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.24), rgba(8, 145, 178, 0.10));
+  border-color: rgba(103, 232, 249, 0.30);
+  color: #a5f3fc;
+}
+.sb-dash-tile-gold {
+  background: linear-gradient(135deg, rgba(240, 200, 120, 0.26), rgba(169, 114, 32, 0.12));
+  border-color: rgba(240, 200, 120, 0.34);
+  color: #f3cf8a;
+}
+
+/* ------------------------------------------------------------
+   F6.2 - Shell chrome + navigation (token-driven)
+   Uses module tokens; no per-route ternaries in components.
+   ------------------------------------------------------------ */
+.sb-shell-sidebar {
+  border-color: var(--sb-chrome-border);
+  background-color: var(--sb-chrome-bg);
+}
+.sb-shell-header {
+  border-color: var(--sb-chrome-border);
+  background-color: var(--sb-chrome-bg-header);
+}
+@media (max-width: 1023px) {
+  .sb-shell-header {
+    background-color: var(--sb-chrome-bg-mobile);
+  }
+}
+.sb-shell-drawer {
+  border-color: var(--sb-chrome-border);
+  background-color: var(--sb-chrome-bg-drawer);
+}
+
+.sb-nav-item:hover { background: var(--sb-nav-hover); }
+.sb-nav-item-active {
+  background: var(--sb-nav-active-bg);
+  box-shadow: var(--sb-nav-active-shadow);
+}
+.sb-nav-icon-active {
+  border-color: var(--sb-nav-icon-active-border);
+  background: var(--sb-nav-icon-active-bg);
+  color: var(--sb-nav-icon-active-fg);
+}
+.sb-nav-indicator {
+  background: var(--sb-nav-indicator);
+  box-shadow: var(--sb-nav-indicator-shadow);
+}
+.sb-user-card {
+  border-color: var(--sb-user-card-border);
+  background: var(--sb-user-card-bg);
+}
+
+/* hover elevation (alias + reusable class) */
+.sb-surface--interactive,
+.sb-dash-hover {
+  transition:
+    transform var(--sb-dur-hover, 220ms) var(--sb-ease-glass, cubic-bezier(0.16, 1, 0.3, 1)),
+    box-shadow var(--sb-dur-hover, 220ms) ease,
+    border-color var(--sb-dur-hover, 220ms) ease;
+}
+
+.sb-surface--interactive:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, rgb(var(--sb-accent-rgb, 52, 211, 153)) 36%, transparent);
+  box-shadow:
+    0 26px 60px rgba(var(--sb-surface-shadow-color, 0, 8, 12), 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+/* dashboard alias keeps exact F5.1-E hover */
+.sb-dash-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(110, 231, 183, 0.22);
+  box-shadow:
+    0 26px 60px rgba(0, 10, 6, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+.sb-dash-gold-text {
+  background: linear-gradient(135deg, hsl(var(--sb-gold-soft)), hsl(var(--sb-gold)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tahoe-card-interactive:hover {
+  .sb-surface--interactive,
+  .sb-surface--inner,
+  .sb-dash-hover,
+  .sb-dash-inner {
+    transition: none;
+  }
+  .sb-surface--interactive:hover,
+  .sb-dash-hover:hover {
     transform: none;
   }
-}
-
-body {
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
-  font-feature-settings: "rlig" 1, "calt" 1;
 }

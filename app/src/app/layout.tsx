@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -17,8 +17,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ShowBiz — Sua Carreira. Seu Negócio.",
-  description: "Plataforma Angolana de Gestão de Carreiras Artísticas com IA",
+  title: "ShowBiz - Sua Carreira. Seu Negócio.",
+  description: "Plataforma angolana de gestão de carreiras artísticas com IA",
 };
 
 export default function RootLayout({
@@ -27,7 +27,7 @@ export default function RootLayout({
   return (
     <html lang="pt-AO" suppressHydrationWarning>
       <head />
-      <body className="min-h-full flex flex-col bg-background text-foreground font-sans antialiased">
+      <body className={`${geistSans.variable} ${geistMono.variable} min-h-full bg-background text-foreground font-sans antialiased [--font-sans:var(--font-geist-sans)] [--font-mono:var(--font-geist-mono)]`}>
         <Providers>
           <SidebarWrapper>{children}</SidebarWrapper>
           <Toaster />

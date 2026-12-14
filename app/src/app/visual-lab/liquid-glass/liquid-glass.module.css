@@ -1,0 +1,281 @@
+/* ============================================================
+   F5.1-C2 — Prototype-only styles (Liquid Glass refinement)
+   Scoped CSS Module. NOT part of the product design system.
+   Temporary route: /visual-lab/liquid-glass (not in navigation)
+   ============================================================ */
+
+.page {
+  --lg-night: #070d19;
+  --lg-deep: #0a1730;
+  --lg-ink: #0b1a36;
+  --lg-text: #f2f6fc;
+  --lg-muted: #9cabc2;
+  --lg-gold: hsl(var(--sb-gold, 42 83% 56%));
+  --lg-gold-soft: hsl(var(--sb-gold-soft, 43 90% 70%));
+  --lg-blue: hsl(var(--sb-blue, 212 92% 64%));
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  color: var(--lg-text);
+  background-color: var(--lg-night);
+  background-image:
+    radial-gradient(120% 85% at 50% -18%, rgba(37, 99, 235, 0.30), transparent 62%),
+    radial-gradient(55% 45% at 92% 4%, rgba(56, 189, 248, 0.14), transparent 66%),
+    radial-gradient(60% 55% at 6% 38%, rgba(30, 64, 175, 0.16), transparent 62%),
+    radial-gradient(50% 48% at 88% 96%, rgba(169, 114, 32, 0.10), transparent 64%),
+    radial-gradient(80% 60% at 50% 108%, rgba(30, 58, 138, 0.28), transparent 70%),
+    linear-gradient(180deg, #081226 0%, #081427 40%, #0a1730 72%, var(--lg-ink) 100%);
+}
+
+/* Ambient light — continuous depth, no hard cut to black */
+.page::before,
+.page::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(72px);
+}
+
+.page::before {
+  top: -24%;
+  left: 12%;
+  width: 64vw;
+  height: 62vh;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(59, 130, 246, 0.38), transparent 70%);
+}
+
+.page::after {
+  right: -14%;
+  bottom: -16%;
+  width: 48vw;
+  height: 48vw;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(96, 165, 250, 0.16), transparent 72%);
+}
+
+/* ---------- Glass levels ---------- */
+
+/* 1. Primary glass — main panels (environment visible through it) */
+.glassPrimary {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0.008)),
+    linear-gradient(180deg, rgba(28, 41, 66, 0.42), rgba(10, 20, 40, 0.30));
+  border: 1px solid rgba(156, 195, 255, 0.16);
+  border-radius: 24px;
+  box-shadow:
+    0 28px 70px rgba(2, 8, 20, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(32px) saturate(165%);
+}
+
+/* 2. Secondary glass — supporting panels */
+.glassSecondary {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012)),
+    linear-gradient(180deg, rgba(24, 37, 60, 0.26), rgba(10, 20, 40, 0.20));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 20px;
+  box-shadow:
+    0 20px 48px rgba(2, 8, 20, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(24px) saturate(140%);
+}
+
+/* 3. Floating glass — header and floating pills */
+.glassFloating {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0.01)),
+    linear-gradient(180deg, rgba(38, 56, 88, 0.40), rgba(12, 22, 42, 0.34));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  box-shadow:
+    0 26px 60px rgba(2, 8, 20, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30);
+  backdrop-filter: blur(28px) saturate(175%);
+}
+
+/* 4. Inner discret elements — rows, chips, tiles */
+.glassInner {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Sidebar — contextual transparency, integrated with the environment */
+.glassSidebar {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.015) 50%, rgba(255, 255, 255, 0.008)),
+    linear-gradient(160deg, rgba(30, 48, 80, 0.46), rgba(9, 18, 36, 0.34));
+  border: 1px solid rgba(156, 195, 255, 0.14);
+  border-radius: 26px;
+  box-shadow:
+    0 30px 70px rgba(2, 8, 20, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 1px 0 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(34px) saturate(160%);
+}
+
+/* ---------- Accents ---------- */
+
+.goldTile {
+  background: linear-gradient(135deg, rgba(240, 200, 120, 0.30), rgba(169, 114, 32, 0.14));
+  border: 1px solid rgba(240, 200, 120, 0.36);
+  color: #f3cf8a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 10px 24px rgba(169, 114, 32, 0.18);
+}
+
+.blueTile {
+  background: linear-gradient(135deg, rgba(96, 165, 250, 0.28), rgba(37, 99, 235, 0.12));
+  border: 1px solid rgba(147, 197, 253, 0.34);
+  color: #b7d7ff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 24px rgba(37, 99, 235, 0.16);
+}
+
+.iceTile {
+  background: linear-gradient(135deg, rgba(125, 211, 252, 0.26), rgba(14, 165, 233, 0.10));
+  border: 1px solid rgba(186, 230, 253, 0.32);
+  color: #c9ecff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 24px rgba(14, 165, 233, 0.14);
+}
+
+.goldText {
+  background: linear-gradient(135deg, var(--lg-gold-soft), var(--lg-gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Top reflection line on floating surfaces */
+.reflect {
+  position: relative;
+}
+
+.reflect::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+}
+
+/* ---------- Indicator cards: small treatment differences ---------- */
+
+.statCard {
+  position: relative;
+  overflow: hidden;
+}
+
+.statGold {
+  border-color: rgba(227, 181, 92, 0.22);
+}
+
+.statGold::after {
+  content: "";
+  position: absolute;
+  top: -24%;
+  right: -14%;
+  width: 62%;
+  height: 72%;
+  pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(227, 181, 92, 0.16), transparent 70%);
+}
+
+.statBlue {
+  border-color: rgba(147, 197, 253, 0.20);
+}
+
+.statBlue::after {
+  content: "";
+  position: absolute;
+  top: -24%;
+  right: -14%;
+  width: 62%;
+  height: 72%;
+  pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(96, 165, 250, 0.18), transparent 70%);
+}
+
+.statIce {
+  border-color: rgba(186, 230, 253, 0.18);
+}
+
+.statIce::after {
+  content: "";
+  position: absolute;
+  top: -24%;
+  right: -14%;
+  width: 62%;
+  height: 72%;
+  pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(125, 211, 252, 0.15), transparent 70%);
+}
+
+/* ---------- Navigation ---------- */
+
+.navItem {
+  border: 1px solid transparent;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.navItem:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+.navActive {
+  position: relative;
+  background:
+    linear-gradient(90deg, rgba(169, 114, 32, 0.22), rgba(169, 114, 32, 0.05)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(227, 181, 92, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 10px 26px rgba(0, 0, 0, 0.30);
+}
+
+/* ---------- Motion ---------- */
+
+.cardHover {
+  transition:
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms ease,
+    border-color 260ms ease;
+}
+
+.cardHover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(227, 181, 92, 0.26);
+  box-shadow:
+    0 34px 74px rgba(2, 8, 20, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.hairline {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardHover,
+  .navItem {
+    transition: none;
+  }
+  .cardHover:hover {
+    transform: none;
+  }
+}
