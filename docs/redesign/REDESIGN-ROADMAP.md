@@ -188,6 +188,8 @@
 
 ## Fase 10 — Placeholders estratégicos (EPK/Analytics/Settings)
 **Objetivo:** páginas honestas, úteis e alinhadas ao sistema.
+**Estado:** ✅ concluída (2026-12-14) - placeholders honestos com próximos blocos e links reais para módulos existentes; sem dados fictícios. Relatório: F10-PLACEHOLDERS-POLISH-REPORT.md.
+
 - Ficheiros: `src/app/epk/page.tsx`, `src/app/analytics/page.tsx`, `src/app/settings/page.tsx`.
 - Ações: estado "Em desenvolvimento" premium com contexto, próximos blocos previstos, links para módulos reais existentes.
 - Dependências: Fases 1-3.

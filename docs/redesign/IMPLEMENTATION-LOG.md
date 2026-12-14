@@ -1023,3 +1023,23 @@ pm run lint PASS
 - 
 pm run build PASS
 - QA visual (Playwright, 3001): 6 secondary surfaces, sem overflow, sem mojibake. Capturas: 64/content-f7-desktop.png, 64/content-f7-mobile.png.
+
+---
+
+## 2026-12-14 - F10 Placeholders estratégicos (EPK/Analytics/Settings)
+### Objectivo
+Tornar placeholders honestos e úteis, com links reais e sem dados fictícios.
+
+### Ficheiros
+- pp/src/app/epk/page.tsx
+- pp/src/app/analytics/page.tsx
+- pp/src/app/settings/page.tsx
+
+### Validação
+- 
+pm run type-check PASS
+- 
+pm run lint PASS
+- 
+pm run build PASS
+- QA visual (Playwright, 3001): módulos correctos, links reais, sem overflow, sem mojibake. Capturas: 64/epk-f10-desktop.png, 64/analytics-f10-desktop.png, 64/settings-f10-desktop.png.
