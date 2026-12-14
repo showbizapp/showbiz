@@ -209,10 +209,8 @@
    F6.1b - Global Liquid Glass foundation (tokens + surfaces)
    - Defines invariants, module chromatic tokens (data-module),
      semantic tones (data-tone) and 4 surface levels.
-   - Preserves .sb-dash-* as compatibility aliases (Dashboard must
-     remain visually identical to F5.1-E).
-   - This phase does NOT migrate pages/components; it only prepares
-     the foundation. /visual-lab remains untouched.
+   - Dashboard now uses the same global surface/token system.
+   - /visual-lab remains untouched.
    ============================================================ */
 
 /* ------------------------------------------------------------
@@ -298,7 +296,6 @@
    ------------------------------------------------------------ */
 
 /* Dashboard — esmeralda (reference, matches F5.1-E) */
-.sb-dash-shell,
 [data-module="dashboard"] {
   --sb-accent: 158 64% 52%;
   --sb-accent-soft: 167 85% 89%;
@@ -644,15 +641,14 @@
 
 /* ------------------------------------------------------------
    Layer 2 - Surface recipes (4 levels)
-   Used by future .sb-surface--* classes and by .sb-dash-* aliases.
+   Used by .sb-surface--* classes (and module tokens).
    Values resolve through module tokens with dashboard-safe fallbacks.
    ------------------------------------------------------------ */
 
 .sb-surface { position: relative; }
 
 /* Level 1 - Primary glass (KPIs, main panels, content cards) */
-.sb-surface--primary,
-.sb-dash-card {
+.sb-surface--primary {
   position: relative;
   border-radius: var(--sb-radius-surface, 20px);
   border: 1px solid var(--sb-surface-border, rgba(167, 243, 208, 0.12));
@@ -669,8 +665,7 @@
 }
 
 /* Top reflection hairline (primary only) */
-.sb-surface--primary::before,
-.sb-dash-card::before {
+.sb-surface--primary::before {
   content: "";
   position: absolute;
   top: 0;
@@ -682,8 +677,7 @@
 }
 
 /* Level 2 - Secondary glass (internal panels, lists, activity) */
-.sb-surface--secondary,
-.sb-dash-panel {
+.sb-surface--secondary {
   position: relative;
   border-radius: var(--sb-radius-panel, 18px);
   border: 1px solid var(--sb-panel-border, rgba(255, 255, 255, 0.08));
@@ -711,8 +705,7 @@
 }
 
 /* Level 4 - Inner (rows, chips, tiles, fields) — no blur */
-.sb-surface--inner,
-.sb-dash-inner {
+.sb-surface--inner {
   border-radius: var(--sb-radius-inner, 12px);
   border: 1px solid var(--sb-glass-inner-border, rgba(255, 255, 255, 0.07));
   background: var(--sb-glass-inner-bg, rgba(255, 255, 255, 0.035));
@@ -725,12 +718,6 @@
 .sb-surface--inner:hover {
   background: var(--sb-glass-inner-bg-hover, rgba(255, 255, 255, 0.06));
   border-color: color-mix(in srgb, rgb(var(--sb-accent-rgb, 52, 211, 153)) 26%, transparent);
-}
-
-/* dashboard alias keeps exact F5.1-E hover */
-.sb-dash-inner:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(110, 231, 183, 0.16);
 }
 
 /* ------------------------------------------------------------
@@ -756,14 +743,12 @@
 [data-tone="neutral"] { --sb-tone: 203 213 225; --sb-tone-soft: 226 232 240; --sb-tone-rgb: 203 213 225; --sb-tone-soft-rgb: 226 232 240; }
 
 /* localised glow for primary surfaces (opt-in via data-tone) */
-.sb-surface--primary[data-tone],
-.sb-dash-card[data-tone] {
+.sb-surface--primary[data-tone] {
   --sb-tone-glow: radial-gradient(90% 110% at 88% -12%, rgb(var(--sb-tone-rgb) / 0.15), transparent 62%);
 }
 
 /* accent tile (icon/indicator container) */
-.sb-tone-tile,
-.sb-dash-tile {
+.sb-tone-tile {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -785,7 +770,6 @@
    Keep existing class names working with identical visuals.
    ------------------------------------------------------------ */
 
-.sb-dash-shell,
 [data-module="dashboard"] {
   background-color: var(--sb-ambient-base, #04120d);
   background-image:
@@ -795,34 +779,6 @@
     radial-gradient(560px 420px at 88% 86%, var(--sb-ambient-d, rgba(227, 181, 92, 0.05)), transparent 62%),
     linear-gradient(180deg, #071d15 0%, #051710 42%, #04120d 72%, #030f0b 100%);
   background-attachment: fixed;
-}
-
-/* glow aliases (set the same variable consumed by primary surface) */
-.sb-dash-glow-emerald { --dash-glow: radial-gradient(90% 110% at 88% -12%, rgba(52, 211, 153, 0.16), transparent 62%); }
-.sb-dash-glow-mint    { --dash-glow: radial-gradient(90% 110% at 88% -12%, rgba(167, 243, 208, 0.13), transparent 62%); }
-.sb-dash-glow-cyan    { --dash-glow: radial-gradient(90% 110% at 88% -12%, rgba(34, 211, 238, 0.14), transparent 62%); }
-.sb-dash-glow-gold    { --dash-glow: radial-gradient(90% 110% at 88% -12%, rgba(227, 181, 92, 0.13), transparent 62%); }
-
-/* tile aliases (preserve exact F5.1-E appearance) */
-.sb-dash-tile-emerald {
-  background: linear-gradient(135deg, rgba(52, 211, 153, 0.26), rgba(5, 150, 105, 0.10));
-  border-color: rgba(110, 231, 183, 0.30);
-  color: #a7f3d0;
-}
-.sb-dash-tile-mint {
-  background: linear-gradient(135deg, rgba(167, 243, 208, 0.22), rgba(16, 185, 129, 0.10));
-  border-color: rgba(167, 243, 208, 0.30);
-  color: #d1fae5;
-}
-.sb-dash-tile-cyan {
-  background: linear-gradient(135deg, rgba(34, 211, 238, 0.24), rgba(8, 145, 178, 0.10));
-  border-color: rgba(103, 232, 249, 0.30);
-  color: #a5f3fc;
-}
-.sb-dash-tile-gold {
-  background: linear-gradient(135deg, rgba(240, 200, 120, 0.26), rgba(169, 114, 32, 0.12));
-  border-color: rgba(240, 200, 120, 0.34);
-  color: #f3cf8a;
 }
 
 /* ------------------------------------------------------------
@@ -867,8 +823,7 @@
 }
 
 /* hover elevation (alias + reusable class) */
-.sb-surface--interactive,
-.sb-dash-hover {
+.sb-surface--interactive {
   transition:
     transform var(--sb-dur-hover, 220ms) var(--sb-ease-glass, cubic-bezier(0.16, 1, 0.3, 1)),
     box-shadow var(--sb-dur-hover, 220ms) ease,
@@ -883,31 +838,12 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.20);
 }
 
-/* dashboard alias keeps exact F5.1-E hover */
-.sb-dash-hover:hover {
-  transform: translateY(-2px);
-  border-color: rgba(110, 231, 183, 0.22);
-  box-shadow:
-    0 26px 60px rgba(0, 10, 6, 0.50),
-    inset 0 1px 0 rgba(255, 255, 255, 0.20);
-}
-
-.sb-dash-gold-text {
-  background: linear-gradient(135deg, hsl(var(--sb-gold-soft)), hsl(var(--sb-gold)));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .sb-surface--interactive,
-  .sb-surface--inner,
-  .sb-dash-hover,
-  .sb-dash-inner {
+  .sb-surface--inner {
     transition: none;
   }
-  .sb-surface--interactive:hover,
-  .sb-dash-hover:hover {
+  .sb-surface--interactive:hover {
     transform: none;
   }
 }
