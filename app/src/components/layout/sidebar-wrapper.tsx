@@ -38,7 +38,7 @@ function SidebarWrapperInner({ children }: { children: React.ReactNode }) {
 
   return (
     <div
-      className={cn("min-h-screen bg-background", activeModule === "dashboard" && "sb-dash-shell")}
+      className="min-h-screen bg-background"
       data-module={activeModule ?? undefined}
     >
       {/* Desktop sidebar */}

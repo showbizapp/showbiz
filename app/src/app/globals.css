@@ -785,7 +785,8 @@
    Keep existing class names working with identical visuals.
    ------------------------------------------------------------ */
 
-.sb-dash-shell {
+.sb-dash-shell,
+[data-module="dashboard"] {
   background-color: var(--sb-ambient-base, #04120d);
   background-image:
     radial-gradient(1100px 620px at 16% -14%, var(--sb-ambient-a, rgba(16, 185, 129, 0.18)), transparent 60%),
